@@ -3,7 +3,10 @@ from datetime import datetime
 import os
 import re
 import numpy as np
-import tensorflow as tf
+try:
+    import tensorflow as tf
+except ImportError:
+    tf=None
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for, flash
 
 app = Flask(__name__)
@@ -15,7 +18,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "agriai_best.keras")
 CLASSES_PATH = os.path.join(BASE_DIR, "class_names.json")
 
-model = tf.keras.models.load_model(MODEL_PATH)
+model = None
+if tf is not None and os.path.exists(MODEL_PATH):
+    model = tf.keras.models.load_model(MODEL_PATH)
 with open(CLASSES_PATH, "r", encoding="utf-8") as f:
     class_names = json.load(f)
 
