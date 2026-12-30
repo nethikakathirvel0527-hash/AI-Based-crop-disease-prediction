@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Diagnosis Report - AgriAI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='predict.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="{{ url_for('home') }}"><i class="fa-solid fa-leaf"></i> Agri<span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('upload') }}">Upload</a></li>
+      <li><a class="active" href="{{ url_for('predict') }}">Prediction</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="user-tag">{{ user }}</span>
+      <a class="logout-pill" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <header class="report-hero">
+    <div class="step-pill"><i class="fa-solid fa-leaf"></i> Step 5: Prediction &amp; Recommendation</div>
+    <h1>AI Diagnosis <span>Report</span></h1>
+    <p class="subtitle">AI-Based Crop Disease Prediction and Recommendation System</p>
+  </header>
+
+  <main class="report-wrap">
+    <section class="card scan-card">
+      <h2>Scanned Leaf</h2>
+      <div class="scan-frame">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <div class="scan-line"></div>
+        <img src="{{ leaf_image }}" alt="Scanned Crop Leaf" />
+      </div>
+      <div class="metrics">
+        <span>Confidence: <strong>{{ result.confidence }}</strong></span>
+        <span>Severity: <strong class="severity">{{ result.severity }}</strong></span>
+      </div>
+    </section>
+
+    <section class="card diagnosis-card">
+      <span class="eyebrow">Disease Detected:</span>
+      <h2 class="disease-name">{{ result.disease }}</h2>
+      <p class="disease-desc">{{ result.summary }}</p>
+
+      <div class="info-box">
+        <h3><i class="fa-solid fa-shield-virus"></i> Primary Recommendation</h3>
+        <p>{{ result.treatment }}</p>
+      </div>
+
+      <div class="info-box">
+        <h3><i class="fa-solid fa-seedling"></i> Fertilizer &amp; Soil Guidance</h3>
+        <p>{{ result.fertilizer or result.npk }}</p>
+      </div>
+
+      <div class="info-box">
+        <h3><i class="fa-solid fa-circle-check"></i> Prevention Steps</h3>
+        <ul>
+          {% for step in result.prevention %}
+            <li>{{ step }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="action-stack">
+        <a class="btn-dark" href="{{ url_for('upload') }}"><i class="fa-solid fa-rotate-left"></i> Scan Another Leaf</a>
+        <button type="button" class="btn-lime" onclick="printReport()"><i class="fa-solid fa-print"></i> Print Report</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='predict.js') }}"></script>
+</body>
+</html>

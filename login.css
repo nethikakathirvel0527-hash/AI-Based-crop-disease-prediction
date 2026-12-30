@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(3, 21, 7, 0.92), rgba(7, 45, 16, 0.88)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #f0fdf4;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    background: rgba(5, 30, 12, 0.88);
+    border: 1px solid rgba(132, 255, 46, 0.45);
+    border-radius: 20px;
+    padding: 35px 30px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(132, 255, 46, 0.15);
+    text-align: center;
+}
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.brand i {
+    font-size: 32px;
+    color: #84ff2e;
+}
+
+.brand h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.brand span {
+    color: #84ff2e;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #a7f3d0;
+    margin-bottom: 24px;
+}
+
+.error-box {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid #f87171;
+    color: #fecaca;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #dcfce7;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(132, 255, 46, 0.35);
+    background: rgba(3, 21, 7, 0.85);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #84ff2e;
+    box-shadow: 0 0 10px rgba(132, 255, 46, 0.25);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 42px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #a7f3d0;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #84ff2e;
+    color: #031507;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    box-shadow: 0 0 20px rgba(132, 255, 46, 0.6);
+    transform: translateY(-2px);
+}
+
+.divider {
+    margin: 20px 0;
+    position: relative;
+    font-size: 12px;
+    color: #a7f3d0;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.divider span {
+    position: relative;
+    background: #07260f;
+    padding: 0 12px;
+}
+
+.btn-guest {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    color: #f0fdf4;
+    border: 1px solid rgba(132, 255, 46, 0.5);
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-guest:hover {
+    background: rgba(132, 255, 46, 0.12);
+}
+
+.demo-hint {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #a7f3d0;
+}
