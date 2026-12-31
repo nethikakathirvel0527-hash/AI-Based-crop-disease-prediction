@@ -155,6 +155,16 @@ def get_disease_guide(disease_label: str) -> dict:
 
 
 def run_prediction(image_path):
+    if tf is None or model is None:
+        return {
+            "disease": "Demo Mode (TensorFlow unavailable)",
+            "confidence": 0.0,
+            "severity": "Moderate",
+            "treatment": "TensorFlow fallback active on server.",
+            "npk": "",
+            "fertilizer": "",
+            "prevention": "",
+        }
     img = tf.keras.utils.load_img(image_path, target_size=(224, 224))
     arr = np.expand_dims(tf.keras.utils.img_to_array(img), axis=0)
     probs = model.predict(arr, verbose=0)[0]
