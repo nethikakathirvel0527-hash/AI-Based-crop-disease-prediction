@@ -50,3 +50,60 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+const openCameraBtn = document.getElementById("openCameraBtn");
+const capturePhotoBtn = document.getElementById("capturePhotoBtn");
+const cameraFallbackFile = document.getElementById("cameraFallbackFile");
+const video = document.getElementById("cameraPreview");
+const canvas = document.getElementById("cameraCanvas");
+let cameraStream = null;
+
+function stopCamera() {
+  cameraStream?.getTracks().forEach((track) => track.stop());
+  cameraStream = null;
+  if (video) video.hidden = true;
+  if (capturePhotoBtn) capturePhotoBtn.hidden = true;
+}
+
+function attachCapturedFile(file) {
+  if (!leafInput) return;
+  const dt = new DataTransfer();
+  dt.items.add(file);
+  leafInput.files = dt.files;
+  leafInput.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+openCameraBtn?.addEventListener("click", async (e) => {
+  e.stopPropagation();
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" } },
+      audio: false
+    });
+    video.srcObject = cameraStream;
+    video.hidden = false;
+    capturePhotoBtn.hidden = false;
+  } catch {
+    cameraFallbackFile?.click();
+  }
+});
+
+capturePhotoBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (!video || !canvas) return;
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const file = new File([blob], "live_leaf.jpg", { type: "image/jpeg" });
+    attachCapturedFile(file);
+    stopCamera();
+  }, "image/jpeg", 0.9);
+});
+
+cameraFallbackFile?.addEventListener("change", () => {
+  const file = cameraFallbackFile.files?.[0];
+  if (file) attachCapturedFile(file);
+});
