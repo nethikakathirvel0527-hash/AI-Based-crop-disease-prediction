@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - AgriAI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}" >
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="{{ url_for('home') }}"><i class="fa-solid fa-leaf"></i> Agri<span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('how_it_works') }}">How It Works</a></li>
+      <li><a class="active" href="{{ url_for('contact') }}">Contact</a></li>
+      <li><a href="{{ url_for('upload') }}">Upload</a></li>
+    </ul>
+    <a class="logout-pill" href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">AI-Based Crop Disease Prediction and Recommendation System</div>
+    <h1>Contact <span>AgriAI</span></h1>
+    <p>Questions about crop scans, recommendations, or project support.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      {% if submitted %}
+        <div class="card"><h3>Message Sent</h3><p>Thanks for reaching out. Your message has been received.</p></div>
+      {% endif %}
+      {% if error %}
+        <div class="card"><h3>Error</h3><p>{{ error }}</p></div>
+      {% endif %}
+
+<div id="deliveredBanner" style="display:none;background:#dcfce7;color:#14532d;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-weight:600;">
+  Message successfully delivered!
+</div>
+
+      <form id="contactForm" method="POST" action="{{ url_for('contact') }}">
+        <div class="card">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+        <div class="card">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="card">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-p" type="submit">Send Message</button>
+          <a class="btn-s" href="{{ url_for('home') }}">Back to Home</a>
+        </div>
+        <p id="contactStatus" class="status-msg"></p>
+      </form>
+    </section>
+  </main>
+
+<script>
+  if (new URLSearchParams(window.location.search).get("sent") === "1") {
+    const form = document.getElementById("contactForm");
+    const banner = document.getElementById("deliveredBanner");
+
+    if (form) {
+      form.style.display = "none";
+    }
+
+    if (banner) {
+      banner.style.display = "block";
+      banner.style.color = "#14532d";
+      banner.innerHTML =
+        'Message successfully delivered! <a href="/contact" style="margin-left:10px;text-decoration:underline;color:#14532d;">Send another message</a>';
+    }
+  }
+</script>
+</body>
+</html>
