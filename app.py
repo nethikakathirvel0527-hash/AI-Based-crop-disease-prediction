@@ -236,7 +236,7 @@ def contact():
             "name": request.form.get("name", "").strip(),
             "email": request.form.get("email", "").strip(),
             "message": request.form.get("message", "").strip(),
-            "support_email": support_mail,
+            "support_email": support_email,
             "mail_status": "stored_only",
             "time": datetime.now().isoformat(),
         }
