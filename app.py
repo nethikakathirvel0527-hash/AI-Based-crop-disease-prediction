@@ -153,9 +153,26 @@ def get_disease_guide(disease_label: str) -> dict:
             return guide
     return DEFAULT_GUIDE
 
+_model = None
+_model_loaded = False
+
+def get_model():
+    global _model, _model_loaded
+    if _model_loaded:
+        return _model
+    _model_loaded = True
+    if tf is None:
+        return None
+    try:
+        _model = tf.keras.models.load_model("agriai_best.keras", compile=False)
+    except Exception as exc:
+        print("MODEL LOAD ERROR:", exc)
+        _model = None
+    return _model
 
 def run_prediction(image_path):
-    if tf is None or model is None:
+    model_instance = get_model()
+    if tf is None or model_instance is None:
         return {
             "disease": "Demo Mode (TensorFlow unavailable)",
             "confidence": 0.0,
@@ -168,9 +185,9 @@ def run_prediction(image_path):
     img = tf.keras.utils.load_img(image_path, target_size=(224, 224))
     arr = np.expand_dims(tf.keras.utils.img_to_array(img), axis=0)
     probs = model.predict(arr, verbose=0)[0]
+    gc.collect()
     idx = int(np.argmax(probs))
     label = class_names[idx]
-    print("DEBUG PROBS:", probs, "IDX:", idx, "CLASS", label)
     rec = get_disease_guide(label)
 
     return {
