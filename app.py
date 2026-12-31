@@ -3,10 +3,13 @@ from datetime import datetime
 import os
 import re
 import numpy as np
+import gc
+from PIL import Image
+
 try:
-    import tensorflow as tf
+    from ai_edge_litert.interpreter import Interpreter
 except ImportError:
-    tf=None
+    Interpreter = None
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for, flash
 
 app = Flask(__name__)
@@ -15,12 +18,10 @@ UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "agriai_best.keras")
+MODEL_PATH = os.path.join(BASE_DIR, "agriai_best.tflite")
 CLASSES_PATH = os.path.join(BASE_DIR, "class_names.json")
 
-model = None
-if tf is not None and os.path.exists(MODEL_PATH):
-    model = tf.keras.models.load_model(MODEL_PATH)
+interpreter = None
 with open(CLASSES_PATH, "r", encoding="utf-8") as f:
     class_names = json.load(f)
 
@@ -156,50 +157,60 @@ def get_disease_guide(disease_label: str) -> dict:
 _model = None
 _model_loaded = False
 
-def get_model():
-    global _model, _model_loaded
-    if _model_loaded:
-        return _model
-    _model_loaded = True
-    if tf is None:
+def get_interpreter():
+    global interpreter
+    if interpreter is not None or Interpreter is None:
+        return interpreter
+    if not os.path.exists(MODEL_PATH):
         return None
     try:
-        _model = tf.keras.models.load_model("agriai_best.keras", compile=False)
+        interpreter = Interpreter(model_path=MODEL_PATH)
+        interpreter.allocate_tensors()
     except Exception as exc:
-        print("MODEL LOAD ERROR:", exc)
-        _model = None
-    return _model
+        print("TFLITE LOAD ERROR:", exc)
+        interpreter = None
+    return interpreter
 
 def run_prediction(image_path):
-    model_instance = get_model()
-    if tf is None or model_instance is None:
+    interp = get_interpreter()
+    if interp is None:
         return {
-            "disease": "Demo Mode (TensorFlow unavailable)",
+            "disease": class_names[0] if isinstance(class_names, list) and class_names else "Unknown",
             "confidence": 0.0,
             "severity": "Moderate",
-            "treatment": "TensorFlow fallback active on server.",
+            "treatment": "TFLite interpreter unavailable on server.",
             "npk": "",
             "fertilizer": "",
             "prevention": "",
         }
-    img = tf.keras.utils.load_img(image_path, target_size=(224, 224))
-    arr = np.expand_dims(tf.keras.utils.img_to_array(img), axis=0)
-    probs = model.predict(arr, verbose=0)[0]
+
+    input_details = interp.get_input_details()
+    output_details = interp.get_output_details()
+
+    img = Image.open(image_path).convert("RGB").resize((224, 224))
+    arr = np.asarray(img, dtype=np.float32)
+    if input_details[0]["dtype"] == np.uint8:
+        arr = arr.astype(np.uint8)
+    arr = np.expand_dims(arr, axis=0)
+
+    interp.set_tensor(input_details[0]["index"], arr)
+    interp.invoke()
+    probs = interp.get_tensor(output_details[0]["index"])[0]
     gc.collect()
+
     idx = int(np.argmax(probs))
-    label = class_names[idx]
-    rec = get_disease_guide(label)
-
+    label = class_names[idx] if isinstance(class_names, list) else class_names[str(idx)]
+    rec = get_disease_guide(label) if "get_disease_guide" in globals() else {}
     return {
-    "disease": label,
-    "confidence": round(float(probs[idx]) * 100, 2),
-    "severity": rec.get("severity", "Moderate"),
-    "treatment": rec.get("treatment", ""),
-    "npk": rec.get("npk", ""),
-    "fertilizer": rec.get("fertilizer", rec.get("npk", "")),
-    "prevention": rec.get("prevention", []),
-}
-
+        "disease": label,
+        "confidence": round(float(probs[idx]) * 100, 2),
+        "severity": rec.get("severity", "Moderate"),
+        "treatment": rec.get("treatment", ""),
+        "npk": rec.get("npk", ""),
+        "fertilizer": rec.get("fertilizer", ""),
+        "prevention": rec.get("prevention", ""),
+    }
+    
 @app.route("/")
 def home():
     return render_template("home.html")
