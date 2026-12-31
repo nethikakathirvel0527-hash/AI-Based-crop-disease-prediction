@@ -225,10 +225,7 @@ def upload():
         file = request.files.get("leaf_image") or request.files.get("image")
         if not file or file.filename == "":
             return jsonify({"error": "No image uploaded"}), 400
-
-        save_path = os.path.join(UPLOAD_FOLDER, file.filename)
-        file.save(save_path)
-        result = run_prediction(save_path)
+            
         save_path = os.path.join(UPLOAD_FOLDER, file.filename)
         file.seek(0)
         file.save(save_path)
