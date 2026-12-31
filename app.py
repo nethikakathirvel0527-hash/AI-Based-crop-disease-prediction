@@ -231,10 +231,13 @@ def about():
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":
+        support_email = os.getenv("FARMER_SUPPORT_EMAIL", "agriaifarmer@gmail.com")
         entry = {
             "name": request.form.get("name", "").strip(),
             "email": request.form.get("email", "").strip(),
             "message": request.form.get("message", "").strip(),
+            "support_email": support_mail,
+            "mail_status": "stored_only",
             "time": datetime.now().isoformat(),
         }
         db_dir = os.path.join(app.root_path, "database")
