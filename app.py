@@ -10,7 +10,6 @@ except ImportError:
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for, flash
 
 app = Flask(__name__)
-app = Flask(__name__, template_folder=".", static_folder=".")
 app.secret_key = "agriai-secret-key-change-in-prod"
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
