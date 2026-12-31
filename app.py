@@ -256,6 +256,16 @@ def contact():
     sent = request.args.get("sent") =="1"
     return render_template("contact.html", sent=sent)
 
+@app.route("/admin/messages")
+def view_messages():
+    if request.args.get("key") != os.getenv("ADMIN_KEY", "agriai-demo"):
+        return "Unauthorized", 401
+    db_path = os.path.join(app.root_path, "database", "contact_messages.json")
+    if not os.path.exists(db_path):
+        return {"messages": []}
+    with open(db_path, "r", encoding="utf-8") as f:
+        return {"messages": json.load(f)}
+
 @app.route("/how_it_works")
 def how_it_works():
     return render_template("how_it_works.html")
