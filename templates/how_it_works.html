@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works - AgriAI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='how_it_works.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="{{ url_for('home') }}"><i class="fa-solid fa-leaf"></i> Agri<span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a class="active" href="{{ url_for('how_it_works') }}">How It Works</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      <li><a href="{{ url_for('upload') }}">Upload</a></li>
+    </ul>
+    <a class="logout-pill" href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">AI-Based Crop Disease Prediction and Recommendation System</div>
+    <h1>How It <span>Works</span></h1>
+    <p>Four simple steps from leaf photo to treatment plan.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="card"><h3>1. Login or Guest Access</h3><p>Sign in with demo credentials or continue as a guest farmer.</p></div>
+      <div class="card"><h3>2. Upload Leaf Image</h3><p>Select or drag-and-drop a clear PNG, JPG, JPEG, or WEBP leaf photo.</p></div>
+      <div class="card"><h3>3. Scan &amp; Predict</h3><p>Analyze the uploaded sample to classify Leaf Blight, Powdery Mildew, or Healthy Leaf.</p></div>
+      <div class="card"><h3>4. Recommendation &amp; Print</h3><p>Review treatment, fertilizer guidance, and prevention steps, then print the report.</p></div>
+      <div class="actions">
+        <a class="btn-p" href="{{ url_for('upload') }}">Go to Upload &rarr;</a>
+        <a class="btn-s" href="{{ url_for('contact') }}">Contact Support</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='pages.js') }}"></script>
+</body>
+</html>
