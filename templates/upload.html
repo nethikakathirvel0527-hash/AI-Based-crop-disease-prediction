@@ -41,6 +41,9 @@
           <p class="drop-sub">Supported: PNG, JPG, JPEG, WEBP</p>
           <input id="leafInput" type="file" name="leaf_image" accept=".png,.jpg,.jpeg,.webp" hidden />
           <button type="button" id="browseBtn" class="btn-s">Choose File</button>
+          <button type="button" id="openCameraBtn" class="btn-s">Take Live Photo</button>
+          <button type="button" id="capturePhotoBtn" class="btn-s" hidden>Capture</button>
+          <input type="file" id="cameraFallbackFile" accept="image/png,image/jpeg,image/webp" capture="environment" hidden>
         </div>
 
         <div id="previewBox" class="preview-box {% if not uploaded_image %}hidden{% endif %}">
@@ -48,6 +51,9 @@
           <p id="fileName" class="file-name">{% if uploaded_image %}Uploaded successfully{% endif %}</p>
         </div>
 
+        <video id="cameraPreview" autoplay playsinline hidden style="width:100%; max-width:420px; border-radius:10px; margin-top:10px;"></video>
+        <canvas id="cameraCanvas" hidden></canvas>
+        
         <div class="actions">
           <button type="submit" class="btn-p">Upload &amp; Save</button>
           {% if uploaded_image %}
