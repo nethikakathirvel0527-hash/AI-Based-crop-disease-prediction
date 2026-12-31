@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Leaf - AgriAI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='upload.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="{{ url_for('home') }}"><i class="fa-solid fa-leaf"></i> Agri<span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li><a href="{{ url_for('how_it_works') }}">How It Works</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      <li><a class="active" href="{{ url_for('upload') }}">Upload</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="user-tag">{{ user }}</span>
+      <a class="logout-pill" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">AI-Based Crop Disease Prediction and Recommendation System</div>
+    <h1>Upload <span>Leaf Image</span></h1>
+    <p>Drag and drop or select a clear crop leaf photo (PNG, JPG, JPEG, WEBP).</p>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form id="uploadForm" method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+        <div id="dropZone" class="drop-zone">
+          <p class="drop-title">Drop leaf image here or click to browse</p>
+          <p class="drop-sub">Supported: PNG, JPG, JPEG, WEBP</p>
+          <input id="leafInput" type="file" name="leaf_image" accept=".png,.jpg,.jpeg,.webp" hidden />
+          <button type="button" id="browseBtn" class="btn-s">Choose File</button>
+        </div>
+
+        <div id="previewBox" class="preview-box {% if not uploaded_image %}hidden{% endif %}">
+          <img id="previewImg" src="{{ uploaded_image or '' }}" alt="Leaf Preview" />
+          <p id="fileName" class="file-name">{% if uploaded_image %}Uploaded successfully{% endif %}</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-p">Upload &amp; Save</button>
+          {% if uploaded_image %}
+            <a class="btn-p glow" href="{{ url_for('predict') }}">Analyze &amp; Predict &rarr;</a>
+          {% endif %}
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='upload.js') }}"></script>
+</body>
+</html>
