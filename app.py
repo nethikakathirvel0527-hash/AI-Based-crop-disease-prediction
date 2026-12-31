@@ -302,5 +302,28 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+@app.route("/api/chat", methods=["POST"])
+def api_chat():
+    data = request.get_json(silent=True) or {}
+    msg = (data.get("message") or "").strip().lower()
+    disease = (data.get("disease") or "").strip()
+
+    if not msg:
+        return jsonify({"reply": "Please type a question about your crop or disease."}), 400
+
+    guide = get_disease_guide(disease) if disease and "get_disease_guide" in globals() else {}
+
+    if any(k in msg for k in ["fertilizer", "npk", "soil"]):
+        reply = guide.get("fertilizer") or "Use balanced NPK in split doses and avoid excess nitrogen."
+    elif any(k in msg for k in ["prevent", "avoid", "stop"]):
+        reply = guide.get("prevention") or "Use disease-free seeds, drip irrigation, crop rotation, and remove infected debris."
+    elif any(k in msg for k in ["treat", "spray", "cure", "medicine"]):
+        reply = guide.get("treatment") or "Isolate heavily affected leaves and verify fungicide choice with a local agronomist."
+    else:
+        prefix = f"For {disease}: " if disease else ""
+        reply = prefix + (guide.get("treatment") or "Check leaf underside spots, avoid overhead watering, and verify with a local agronomist.")
+
+    return jsonify({"reply": reply})
+
 if __name__ == "__main__":
     app.run(debug=True)
