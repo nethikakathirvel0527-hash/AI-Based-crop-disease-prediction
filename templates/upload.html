@@ -66,4 +66,14 @@
 
   <script src="{{ url_for('static', filename='upload.js') }}"></script>
 </body>
+  <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+<button id="chatToggle" type="button">AgriAI Chat</button>
+<div id="chatBox" hidden>
+  <div id="chatMessages"></div>
+  <form id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask about NPK, spray, care..." required>
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
 </html>
